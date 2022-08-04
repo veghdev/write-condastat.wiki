@@ -107,11 +107,35 @@ Parameters:
 ```python
 from writecondastat import WriteCondaStat, CondaStatDataSource
 
-write_condastat = WriteCondaStat("pandas")
+write_condastat = WriteCondaStat("pandas", "stats/pandas")
 
 stats = write_condastat.get_condastat(
     CondaStatDataSource.CONDAFORGE,
     start_date="2022-03",
     end_date="2022-04-10"
+)
+```
+
+### `write_condastat`
+
+Parameters:
+ - `*data_source`: type of the data source, for example conda-forge
+ - `start_date`: start date of the statistics
+ - `end_date`: end date of the statistics
+ - `postfix`: postfix of the csv file
+
+#### Example - Write anaconda and conda-forge statistics between `2022-01-01` and `2022-03-31`, grouped by month
+
+```python
+from writecondastat import WriteCondaStat, CondaStatDataSource
+
+write_condastat = WriteCondaStat("pandas", "stats/pandas")
+write_condastat.date_period = "month"
+
+write_condastat.write_condastat(
+    CondaStatDataSource.CONDAFORGE,
+    CondaStatDataSource.ANACONDA,
+    start_date="2022",
+    end_date="2022-03"
 )
 ```
