@@ -19,7 +19,7 @@ Because `outdir` is `None` the gathered statistics will be only printed to the c
 ```python
 from writecondastat import WriteCondaStat
 
-write_condastat = WritePypiStat("pandas")
+write_condastat = WriteCondaStat("pandas")
 ```
 
 #### Example - Initilaize with `outdir`
@@ -38,7 +38,7 @@ Properties:
  - `outdir`: path of the directory where the gathered data will be saved into csv files
  - `date_period`: grouping of the statistics
  - `write_package_name`: flag used to write the name of the package into a csv column
- - `merge_stored_data`: flag used to merge actual pypi statistics with previously stored
+ - `merge_stored_data`: flag used to merge actual conda statistics with previously stored
  - `fill_no_data`: flag used to create empty lines with 0 download when data is not available
 
 #### Example - Change `outdir`
@@ -91,4 +91,27 @@ from writecondastat import WriteCondaStat
 write_condastat = WriteCondaStat("pandas")
 
 write_condastat.fill_no_data = False
+```
+
+## Methods of the WriteCondaStat class
+
+### `get_condastat`
+
+Parameters:
+ - `*data_source`: type of the data source, for example conda-forge
+ - `start_date`: start date of the statistics
+ - `end_date`: end date of the statistics
+
+#### Example - Get conda-forge statistics between `2022-03-01` and `2022-04-10`
+
+```python
+from writecondastat import WriteCondaStat, CondaStatDataSource
+
+write_condastat = WriteCondaStat("pandas")
+
+stats = write_condastat.get_condastat(
+    CondaStatDataSource.CONDAFORGE,
+    start_date="2022-03",
+    end_date="2022-04-10"
+)
 ```
