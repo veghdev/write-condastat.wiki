@@ -139,3 +139,22 @@ write_condastat.write_condastat(
     end_date="2022-03"
 )
 ```
+
+### `write_actual_condastat`
+
+Parameters:
+ - `*data_source`: type of the data source, for example conda-forge
+ - `postfix`: postfix of the csv file
+
+#### Example - Write actual anaconda and conda-forge statistics
+
+```python
+from writecondastat import WriteCondaStat, CondaStatDataSource
+
+write_condastat = WriteCondaStat("pandas", "stats/pandas")
+
+write_condastat.write_actual_condastat(
+    CondaStatDataSource.CONDAFORGE,
+    CondaStatDataSource.ANACONDA,
+)
+```
